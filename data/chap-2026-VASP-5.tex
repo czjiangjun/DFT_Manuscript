@@ -61,11 +61,11 @@
 
 \textcolor{red}{原子的在位磁矩与体系磁矩的关系}
 \begin{displaymath}
-	m_{\mathrm{atom}=gm\mu_{\mathrm{B}}
+	m_{\mathrm{atom}}=gm\mu_{\mathrm{B}}
 \end{displaymath}
 这里$g$是$g$因子，$m$是原子的磁量子数。$\mu_{\mathrm{B}}$是\textrm{Bohr}磁子。该磁矩是通过中子散射测得的磁矩。而根据电子自旋计算得到的有效磁矩为
 \begin{displaymath}
-	m_{\amthrm{atom}}^{\mathrm{eff}}=g\sqrt{s(s+1)}\mu_{\mathrm{B}}
+	m_{\mathrm{atom}}^{\mathrm{eff}}=g\sqrt{s(s+1)}\mu_{\mathrm{B}}
 \end{displaymath}
 其中$s$是自旋量子数。有效磁矩可以通过$\mu$子散射实验或按照\textrm{Curie}定理，测量比热直接得到。
 
@@ -103,7 +103,7 @@
 
 用于计算的\textrm{KPOINTS}文件和精细\textrm{KPOINTS.fine}都是以$\Gamma$点为中心的$\vec k$空间网格剖分方案，唯一的区别是$\vec k$点网格密度不同。而\textrm{KPOINTS\_OPT}是与精密网格\textrm{KPOINTS.fine}匹配的能带计算高对称性$\vec k$点路径网格点。
 
-完成自洽计算后，根据\texrm{OSZICAR}文件可以看到，因为严格的反铁磁序要求，体系的净磁矩为0。
+完成自洽计算后，根据\textrm{OSZICAR}文件可以看到，因为严格的反铁磁序要求，体系的净磁矩为0。
 
 应用\textrm{py4vasp}模块，可以得到晶格中每个\textrm{Cr}原子上的局域净磁矩。
 
@@ -261,19 +261,19 @@ $\vec k$空间网格剖分文件
 
 \subsection{\rm{BCC}\ch{Fe}中引入\rm{SOC}降低空间群对称性}
 计算\textrm{BCC}\ch{Fe}在考虑\textrm{SOC}之后，沿高对称性路径$\mathrm{H}_3-\Gamma-H$的的能带结构。
-在\textrm{VASP}计算中考虑\textrm{SOC}，主要根据文献\cite{PRB62-11556_2000}给出的自旋-轨道相互作用计算方案，与自旋\textrm{DFT(SPin-Density Functional Theory, SDFT)}方法中引入非共线磁性的处理方式类似，基于微软理论，用自旋的\textrm{SDFT}波函数作为零阶微扰函数来描述非共线磁性的贡献。因此，体系的电荷密度可写成$2\times2$密度矩阵形式:
+在\textrm{VASP}计算中考虑\textrm{SOC}，主要根据文献\cite{PRB62-11556_2000}给出的自旋-轨道相互作用计算方案，与自旋\textrm{DFT(SPin-Density Functional Theory, SDFT)}方法中引入非共线磁性的处理方式类似，基于微扰理论，用自旋的\textrm{SDFT}波函数作为零阶微扰函数来描述非共线磁性的贡献。因此，体系的电荷密度可写成$2\times2$密度矩阵形式:
 \begin{displaymath}
 	n(\vec r)=
 	\begin{pmatrix}
-		n_{\arrowup\arrowup}(\vec r) &n_{\arrowup\arrowdown}(\vec r)\\
-		n_{\arrowdown\arrowup}(\vec r) &n_{\arrowdown\arrowdown}(\vec r)
+		n_{\uparrow\uparrow}(\vec r) &n_{\uparrow\downarrow}(\vec r)\\
+		n_{\downarrow\uparrow}(\vec r) &n_{\downarrow\downarrow}(\vec r)
 	\end{pmatrix}
 \end{displaymath}
 在考虑相对论效应的零阶规范近似\textrm{(the Zeroth-order-refular approximation, ZERO)}下，有
 \begin{displaymath}
 	\begin{aligned}
 		\hat{H}_{\mathrm{SOC}}=&\dfrac1{(2c)^2}\dfrac{K^2(r)}{r}\dfrac{\mathrm{d}V(r)}{\mathrm{d}r}\vec\sigma\cdot\vec L\\
-		K(r)=\dfrac1{1-\frac{V(r)}{2c^2}}
+		K(r)=&\dfrac1{1-\frac{V(r)}{2c^2}}
 	\end{aligned}
 \end{displaymath}
 这里所有的计算采用\textrm{CGS}制量纲。
@@ -289,7 +289,7 @@ $\vec k$空间网格剖分文件
 放到\textrm{Fermi}面附近的能带结构，将会看到存在能带反向交叉。对照高对称性$\vec k$点路径$\Gamma-H_3$和$\Gamma-H$，能带反向交叉出现在了多个不同的$\vec k$点。从对称性角度考虑，\textrm{SOC}会将自旋与晶格自由度关联，因此必须引入双值群来描述(磁空间对称性)，原来等价的晶体对称操作的空间点变得不再等价。而共线磁矩的自旋极化计算则不能反映出路径$\Gamma-H_3$和$\Gamma-H$$\vec k$点能带的区别。
 
 \subsection{\rm{FeO}中的各向异性}
-选择\textrm{DFT}+$U$计算体相\ch{FeO}的各向异性能，取$U=4\mathrm{eV}$，选定角度$\phi=0$和$\phi=90^{\textcircle}$，遍历全部$\theta$。当$\theta=0$，对应立方体的$[1,1,1]$轴向，而$\phi=0$则位于$(1,\bar{1},0)$面。
+选择\textrm{DFT}+$U$计算体相\ch{FeO}的各向异性能，取$U=4\mathrm{eV}$，选定角度$\phi=0$和$\phi=90^{\circ}$，遍历全部$\theta$。当$\theta=0$，对应立方体的$[1,1,1]$轴向，而$\phi=0$则位于$(1,\bar{1},0)$面。
 
 本质上，磁各向异性源于相对论效应引起的\textrm{SOC}。具有接近\ch{NaCl}结构的\ch{FeO}因为畸变而变成单斜结构\textrm{(monoclinic)}。对于其基态磁结构，将在$(1,1,1)$面上保持反铁磁序。%对于\ch{MnO}，\ch{FeO}，\ch{CoO}和\ch{NiO}等的磁各向异性能\textrm{(Magnetic anisotropy energy, MAE)}的讨论\upcite{PRB86-115134_2012}
 
@@ -311,7 +311,7 @@ $\vec k$空间网格剖分文件
 	\item 引入波矢为$\vec 1=(1/2,1/2,1/2)$的自旋波，并构造单斜畸变；
 	\item 得到用于磁性计算的初基原胞；
 	\item 在产生畸变的超晶胞结构中，确定立方$[111]$方向，并确定在立方$(1\bar{1}0)$面内的进动旋转；
-	\item \textcolor{red}{分别选择极角$\phi=0$和$\phi=90^{\textcircle}$，$\theta\in[0,\pi]$的范围内，计算一系列\texttt{SAXIS}的变化}。
+	\item \textcolor{red}{分别选择极角$\phi=0$和$\phi=90^{\circ}$，$\theta\in[0,\pi]$的范围内，计算一系列\texttt{SAXIS}的变化}。
 \end{enumerate}
 
 \subsubsection{初始立方晶胞}
@@ -359,7 +359,7 @@ $(hkl)$面是指惯用晶胞中采用\textrm{Miller}指数$(hkl)$表示的平面
 \begin{itemize}
 	\item 截取$x$-轴位于(1,0,0)点位置；
 	\item 截取$y$-轴位于(0,-1,0)点位置；
-	\item 平行于$z$-轴(对应的\textrm{Miller}指数为0，即相交于$\infinity$)。
+	\item 平行于$z$-轴(对应的\textrm{Miller}指数为0，即相交于$\infty$)。
 \end{itemize}
 注意到如果$[111]$轴向确定了$(1\bar{-1}0)$平面的一个方向，另一个方向就是$[110]$方向。由此可以确定立方超晶胞和畸变晶胞中第四个原子。在$(1\hbar{1}0)$面内的进动旋转轴方向即为[-110]方向。
 
@@ -379,7 +379,7 @@ $(hkl)$面是指惯用晶胞中采用\textrm{Miller}指数$(hkl)$表示的平面
 晶轴$[-111]$方向的单位矢量，用\textrm{Cartesian}坐标表示为：\\
 晶轴$[110]$方向的单位矢量，用\textrm{Cartesian}坐标表示为：\\
 
-晶轴$[111]$方向与$[-1,1,0]$方向的夹角为：$90.0^{\textcircle}$\\
+晶轴$[111]$方向与$[-1,1,0]$方向的夹角为：$90.0^{\circ}$\\
 \textcolor{red}{注意：由$111$向$110$的进动旋转\texttt{SAXIS}的极角$\theta$为:}
 \textcolor{red}{注意：由$111$向$00-1$的进动旋转\texttt{SAXIS}的极角$\theta$为:}
 
@@ -388,16 +388,16 @@ $(hkl)$面是指惯用晶胞中采用\textrm{Miller}指数$(hkl)$表示的平面
 
 对于\ch{FeO}，当极角$\chi=0$，如要使$\theta$增大，则需要绕$e-111$(沿$[-110]$方向的单位矢量)方向旋转$e111$(沿着$[111]$方向的单位矢量)；当极角$\chi=90$，进动轴$e-110$首先沿着$e111$方向旋转$\pi/2$，随后$\theta$会随着到达新位置的$e-110$轴的旋转而增大。\textcolor{red}{为确定一套\texttt{SAXIS}的值，采用\textrm{Python}的\textrm{Scipy}模块，编写代码如下}
 
-对于$\phi=0^{\textcircle}$的一个旋转轴，生成\texttt{SAXIS}列表值:\\
-对于$\phi=90^{\textcircle}$的一个旋转轴，生成\texttt{SAXIS}列表值:
+对于$\phi=0^{\circ}$的一个旋转轴，生成\texttt{SAXIS}列表值:\\
+对于$\phi=90^{\circ}$的一个旋转轴，生成\texttt{SAXIS}列表值:
 
 采用\textrm{Python}将\texttt{SAXI}的值在原胞中可视化的代码如下。
 
-在原地附近黑色和红色的平面分别对应的是$\phi=0^{\textcircle}$和$\phi=90^{\textcircle}$。
+在原地附近黑色和红色的平面分别对应的是$\phi=0^{\circ}$和$\phi=90^{\circ}$。
 
 最后，在\textrm{Python}代码中给出\textrm{Bash}数组，执行该脚本就可以遍历全部\texttt{SAXIS}的值：
 
-每$5^{\textcircle}$一个步长。
+每$5^{\circ}$一个步长。
 
 根据上述讨论，已经得到初基原胞的\textrm{POSCAR}，反铁磁相的自旋波矢$\vec q=(1/2,1/2,1/2)$的初始自旋计算控制参数\texttt{MAGMOM}，可用于共线磁性计算和非共线磁性计算，以及\textrm{MAE}路径(以\textrm{Bash}数组给出的计算控制参数\texttt{SAXIS}的值)。
 
